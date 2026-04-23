@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pedido de Compra</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- SUCCESS TOAST -->
+  <div class="toast" id="toast">
+    <div class="toast-icon">✓</div>
+    <div class="toast-content">
+      <strong>Pedido enviado com sucesso!</strong>
+      <span>Os dados foram salvos na planilha.</span>
+    </div>
+  </div>
+
+  <!-- ERROR TOAST -->
+  <div class="toast toast-error" id="toast-error">
+    <div class="toast-icon">✕</div>
+    <div class="toast-content">
+      <strong>Erro ao enviar pedido.</strong>
+      <span id="error-msg">Verifique os campos e tente novamente.</span>
+    </div>
+  </div>
+
+  <div class="page-wrapper">
+
+    <!-- HEADER -->
+    <header class="doc-header">
+      <div class="doc-header__brand">
+        <div class="doc-header__logo">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="6" fill="#B8962E"/>
+            <path d="M8 24V8h10l6 6v10H8z" fill="none" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M18 8v6h6" fill="none" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
+            <line x1="11" y1="15" x2="21" y2="15" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="11" y1="18" x2="21" y2="18" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="11" y1="21" x2="17" y2="21" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="doc-header__title">Pedido de Compra</h1>
+          <p class="doc-header__subtitle">By Lucas</p>
+        </div>
+      </div>
+      <div class="doc-header__meta">
+        <div class="doc-header__meta-item">
+          <span class="label">Nº do Pedido</span>
+          <input type="text" id="order-number" class="order-number-input" placeholder="Ex: 00001" />
+        </div>
+        <div class="doc-header__meta-item">
+          <span class="label">Status</span>
+          <span class="badge badge--pending">Rascunho</span>
+        </div>
+        <!-- DARK MODE TOGGLE -->
+        <div class="doc-header__meta-item">
+          <span class="label">Tema</span>
+          <button class="theme-toggle" id="theme-toggle" aria-label="Alternar tema" title="Alternar modo escuro/claro">
+            <span class="theme-toggle__icon theme-toggle__icon--light">
+              <!-- Sun icon -->
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.5"/>
+                <line x1="8" y1="1" x2="8" y2="3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="8" y1="13" x2="8" y2="15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="1" y1="8" x2="3" y2="8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="13" y1="8" x2="15" y2="8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="2.93" y1="2.93" x2="4.34" y2="4.34" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="11.66" y1="11.66" x2="13.07" y2="13.07" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="2.93" y1="13.07" x2="4.34" y2="11.66" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="11.66" y1="4.34" x2="13.07" y2="2.93" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="theme-toggle__icon theme-toggle__icon--dark">
+              <!-- Moon icon -->
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M13.5 10A6 6 0 0 1 6 2.5a6 6 0 1 0 7.5 7.5z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- FORM -->
+    <form id="order-form" novalidate>
+
+      <!-- SECTION: CLIENT DATA -->
+      <section class="form-section">
+        <div class="section-header">
+          <span class="section-number">01</span>
+          <div>
+            <h2 class="section-title">Dados do Cliente</h2>
+            <p class="section-desc">Informações do comprador e entrega</p>
+          </div>
+        </div>
+
+        <div class="fields-grid">
+          <div class="field-group field-group--date">
+            <label for="date">Data <span class="required">*</span></label>
+            <input type="date" id="date" name="date" required />
+            <span class="field-error">Campo obrigatório</span>
+          </div>
+
+          <div class="field-group field-group--seller">
+            <label for="seller">Vendedor <span class="required">*</span></label>
+            <input type="text" id="seller" name="seller" placeholder="Nome do vendedor" required />
+            <span class="field-error">Campo obrigatório</span>
+          </div>
+
+          <div class="field-group field-group--name">
+            <label for="customer-name">Nome do Cliente <span class="required">*</span></label>
+            <input type="text" id="customer-name" name="customerName" placeholder="Nome completo" required />
+            <span class="field-error">Campo obrigatório</span>
+          </div>
+
+          <div class="field-group field-group--phone">
+            <label for="phone">Telefone <span class="required">*</span></label>
+            <input type="tel" id="phone" name="phone" placeholder="(00) 00000-0000" required />
+            <span class="field-error">Campo obrigatório</span>
+          </div>
+
+          <div class="field-group field-group--address">
+            <label for="address">Endereço</label>
+            <input type="text" id="address" name="address" placeholder="Rua, número, complemento" />
+          </div>
+
+          <div class="field-group field-group--neighborhood">
+            <label for="neighborhood">Bairro</label>
+            <input type="text" id="neighborhood" name="neighborhood" placeholder="Bairro" />
+          </div>
+
+          <div class="field-group field-group--city">
+            <label for="city">Cidade</label>
+            <input type="text" id="city" name="city" placeholder="Cidade" />
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: ITEMS TABLE -->
+      <section class="form-section">
+        <div class="section-header">
+          <span class="section-number">02</span>
+          <div>
+            <h2 class="section-title">Itens do Pedido</h2>
+            <p class="section-desc">Adicione os produtos ou serviços solicitados</p>
+          </div>
+        </div>
+
+        <!-- DESKTOP TABLE -->
+        <div class="table-wrapper">
+          <table class="items-table" id="items-table">
+            <thead>
+              <tr>
+                <th class="col-ambiente">Ambiente</th>
+                <th class="col-qty">Qtd</th>
+                <th class="col-desc">Descrição</th>
+                <th class="col-unit">Valor Unit.</th>
+                <th class="col-total">Total</th>
+                <th class="col-action"></th>
+              </tr>
+            </thead>
+            <tbody id="items-body">
+              <!-- rows injected by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ADD ROW BUTTON -->
+        <button type="button" class="btn-add-row" id="btn-add-row">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="8" y1="5" x2="8" y2="11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="5" y1="8" x2="11" y2="8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          Adicionar Item
+        </button>
+
+        <!-- TOTALS -->
+        <div class="totals-area">
+          <div class="totals-spacer"></div>
+          <div class="totals-box">
+            <div class="totals-row">
+              <span>Subtotal</span>
+              <span id="subtotal-display">R$ 0,00</span>
+            </div>
+            <div class="totals-divider"></div>
+            <div class="totals-row totals-row--grand">
+              <span>Valor Total do Pedido</span>
+              <span id="grand-total-display">R$ 0,00</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: NOTES (optional) -->
+      <section class="form-section form-section--notes">
+        <div class="section-header">
+          <span class="section-number">03</span>
+          <div>
+            <h2 class="section-title">Observações</h2>
+            <p class="section-desc">Informações adicionais sobre o pedido</p>
+          </div>
+        </div>
+        <textarea id="notes" name="notes" rows="3" placeholder="Condições de pagamento, prazo de entrega, observações gerais..."></textarea>
+      </section>
+
+      <!-- SUBMIT -->
+      <div class="form-footer">
+        <button type="button" class="btn-reset" id="btn-reset">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M2 7a5 5 0 1 0 1-2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <polyline points="2,3 2,7 6,7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Limpar formulário
+        </button>
+        <button type="submit" class="btn-submit" id="btn-submit">
+          <span class="btn-submit__text">Enviar Pedido</span>
+          <span class="btn-submit__loader" aria-hidden="true"></span>
+          <svg class="btn-submit__icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M2 8h12M10 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+    </form>
+
+    <footer class="page-footer">
+      <p>Sistema de Pedidos &copy; <span id="year"></span> &mdash; Documento gerado automaticamente</p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
